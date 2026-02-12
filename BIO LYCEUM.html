@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Lyceum Public School & Academy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --accent: #f39c12;
+            --secondary: #004d40;
+            --bg: #f5f7fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: #333; overflow-x: hidden; }
+
+        /* --- SPLASH SCREEN ANIMATION --- */
+        #splash-screen {
+            position: fixed; width: 100%; height: 100vh; background: var(--primary);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 1s ease-out;
+        }
+        #splash-screen img { width: 150px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
+
+        /* --- NAVIGATION RIBBON --- */
+        .ribbon {
+            background: var(--primary); padding: 12px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+        .logo-area img { height: 50px; border-radius: 5px; background: white; padding: 2px; }
+
+        .nav-links { display: flex; list-style: none; gap: 5px; }
+        .nav-links a {
+            color: white; text-decoration: none; font-size: 0.7rem; font-weight: 600;
+            padding: 10px 12px; border-radius: 5px; transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: white; }
+
+        /* --- SECTIONS --- */
+        .tab-content { display: none; padding: 40px 5%; min-height: 80vh; }
+        .tab-content.active { display: block; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); margin-bottom: 25px; border-top: 5px solid var(--accent); }
+
+        /* --- HERO AREA --- */
+        .hero {
+            height: 50vh; border-radius: 25px; margin-bottom: 30px;
+            background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(26, 42, 108, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        /* --- TEACHERS & ACHIEVERS GRID --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+        .profile-card { background: white; padding: 25px; border-radius: 20px; text-align: center; transition: 0.3s; border: 1px solid #eee; }
+        .profile-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .profile-pic { width: 110px; height: 110px; margin: 0 auto 15px; border-radius: 50%; border: 4px solid var(--accent); overflow: hidden; background: #f0f0f0; }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: 700; z-index: 2000; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); display: flex; align-items: center; gap: 10px; }
+
+        @media (max-width: 900px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <img src="logo.PNG" alt="Logo">
+        <h1 style="color: white; margin-top: 20px; font-weight: 300; letter-spacing: 5px;" class="animate__animated animate__fadeInUp">BIO LYCEUM</h1>
+    </div>
+
+    <nav class="ribbon">
+        <a href="#" class="logo-area">
+            <img src="logo.PNG" alt="Bio Lyceum">
+            <div>
+                <h2 style="font-size: 1rem; line-height: 1;">BIO LYCEUM</h2>
+                <p style="font-size: 0.5rem; letter-spacing: 1px;">PUBLIC SCHOOL & ACADEMY</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showTab('home')" id="defaultOpen">HOME</a></li>
+            <li><a href="#" onclick="showTab('about')">ABOUT</a></li>
+            <li><a href="#" onclick="showTab('contact')">CONTACT</a></li>
+            <li><a href="#" onclick="showTab('achievers')">ACHIEVERS (2025-26)</a></li>
+            <li><a href="#" onclick="showTab('teachers')">ACADEMY TEACHING STAFF</a></li>
+            <li><a href="#" onclick="showTab('academy')">COACHING ACADEMY</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="tab-content">
+        <div class="hero animate__animated animate__fadeIn">
+            <h1 style="font-size: 2.5rem;">Empowering Minds, Shaping Futures</h1>
+            <p style="font-style: italic;">"Realistic Approach Towards Life"</p>
+            <br>
+            <button class="btn" onclick="showTab('academy')" style="background: var(--accent); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Explore Academy</button>
+        </div>
+        <div class="card">
+            <h2>Welcome to Bio Lyceum</h2>
+            <p>Bio Lyceum Public School and Coaching Academy is committed to academic excellence and character building. We provide a state-of-the-art environment for students of 9th, 10th, and FSc.</p>
+        </div>
+    </div>
+
+    <div id="about" class="tab-content">
+        <div class="card">
+            <h2>Our Vision & Mission</h2>
+            <p>To provide high-quality education that blends conceptual clarity with practical life skills. We believe in a Realistic Approach where every student is given individual attention to excel in board examinations and future careers.</p>
+        </div>
+    </div>
+
+    <div id="contact" class="tab-content">
+        <div class="card">
+            <h2>Get In Touch</h2>
+            <p><i class="fas fa-map-marker-alt" style="color: var(--accent);"></i> Location: [NEAR TELEPHONE BOOTH DAK ISMAIL KHEL NOWSHERA]</p>
+            <p><i class="fas fa-phone" style="color: var(--accent);"></i> Phone: +92 307 8016134</p>
+            <p><i class="fas fa-envelope" style="color: var(--accent);"></i> Email:biolyceum909@gmail.com</p>
+            <br>
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeYjWT5UIH3QxrEWvCiTxmNTYXo2n3MXrfY0XUQCyO17dGyQQ/viewform?embedded=true" width="800" height="1000" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        </div>
+    </div>
+
+    <div id="achievers" class="tab-content">
+        <h2 style="text-align: center; margin-bottom: 30px;">Top Achievers (Session 2025-26)</h2>
+        <div class="grid">
+            <div class="profile-card">
+                <div class="profile-pic"><img src="azlan.jpg"></div>
+                <h3 style="color:red;">575 / 600</h3>
+                <p><strong>Muhammad Azlan</strong></p>
+                <p style="font-size: 0.8rem;">Class 9th (1st Position)</p>
+            </div>
+            <div class="profile-card">
+                <div class="profile-pic"><img src="hashir.jpg"></div>
+                <h3 style="color:red;">565 / 600</h3>
+                <p><strong>Muhammad Hashir</strong></p>
+                <p style="font-size: 0.8rem;">Class 9th (2nd Position)</p>
+            </div>
+            <div class="profile-card">
+                <div class="profile-pic"><img src="abdullah.jpg"></div>
+                <h3 style="color:red;">559 / 600</h3>
+                <p><strong>Abdullah</strong></p>
+                <p style="font-size: 0.8rem;">Class 9th (3rd Position)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="teachers" class="tab-content">
+        <h2 style="text-align: center; margin-bottom: 30px;">Academy Teaching Staff</h2>
+        <div class="grid">
+          <div class="profile-card"><div class="profile-pic"><img src="Uzair.jpeg"></div><h4>Sir Uzair</h4><p style="color:var(--accent)">Biology</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Tasawar.jpeg"></div><h4>Sir Tasawar</h4><p style="color:var(--accent)">Chemistry</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Zahid.jpeg"></div><h4>Sir Zahid</h4><p style="color:var(--accent)">English Language</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Aftab.jpeg"></div><h4>Sir Aftab ali Shah</h4><p style="color:var(--accent)">Physics</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Khawar.jpeg"></div><h4>Sir Khawar</h4><p style="color:var(--accent)">Mathematics</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Abubakar.jpeg"></div><h4>Sir Abubakar</h4><p style="color:var(--accent)"> Physics</p></div>
+            <div class="profile-card"><div class="profile-pic"><img src="Aqeel.jpeg"></div><h4>Sir Aqeel</h4><p style="color:var(--accent)">Visiting Lecturer</p></div>  
+        </div>
+    </div>
+
+    <div id="academy" class="tab-content">
+        <div class="card" style="background: var(--primary); color: white;">
+            <h2>Academy Details</h2>
+            <hr style="margin: 15px 0; opacity: 0.3;">
+            <p>Our Academy offers specialized coaching for Matric (9th/10th) and FSc (Part 1/2).</p>
+            <br>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h4>🕒 Timings</h4>
+                    <p>Summer: 4:00 PM - 6:00 PM</p>
+                    <p>Winter: 3:00 PM - 6:00 PM</p>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h4>✅ Facilities</h4>
+                    <p>Separate Batches for Boys & Girls</p>
+                    <p>Monthly Test Series & Board Pattern Tests</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/923078016134" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i> <span>Admissions Open - Chat Now</span>
+    </a>
+
+    <script>
+        // SPLASH SCREEN LOGIC
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                setTimeout(() => { splash.style.display = 'none'; }, 1000);
+            }, 2000); // Shows splash for 2 seconds
+        });
+
+        // TAB SYSTEM
+        function showTab(tabId) {
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+            
+            let links = document.querySelectorAll(".nav-links a");
+            links.forEach(link => link.classList.remove("active"));
+            
+            document.getElementById(tabId).classList.add("active");
+            window.scrollTo(0,0);
+        }
+        document.getElementById("defaultOpen").click();
+    </script>
+</body>
+</html>
